@@ -93,6 +93,17 @@ section.grp{padding-top:26px}
 .card.refund .pr{text-decoration:line-through;color:var(--muted)}
 .foot{margin-top:30px;font-size:12px;color:var(--muted)}
 .grid>li{position:relative}
+.card.out .ph img{filter:grayscale(.7);opacity:.55}
+.bd.out{background:#b3261e!important;color:#fff!important}
+.ghead .tag.out{color:#e0645c}
+.why{display:flex;flex-wrap:wrap;align-items:center;gap:4px 5px;margin-top:6px;padding:7px 9px;border-radius:4px;border:1px solid rgba(224,100,92,.45);background:rgba(224,100,92,.09);font-size:12.5px;line-height:1.45}
+.why .h{width:100%;font-size:11px;font-weight:800;color:#e0645c;letter-spacing:.02em}
+.why .tg{font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid #e0645c;color:#e0645c}
+.why .c{width:100%;font-weight:700;color:var(--fg)}
+.why .b{width:100%;font-size:11.5px;color:var(--muted)}
+.outtog{margin-top:10px;font:inherit;font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+.outtog[aria-pressed="true"]{background:var(--fg);color:var(--bg,#111)}
+.grid>li.outhid{display:none}
 .del{position:absolute;top:6px;right:6px;z-index:2;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:18px;line-height:30px;padding:0;cursor:pointer;opacity:.85;transition:opacity .15s,background .15s}
 .del:hover,.del:focus-visible{opacity:1;background:#b3261e}
 .grid>li.gone{display:none}
@@ -141,7 +152,10 @@ dialog.cf .row{display:flex;gap:8px;justify-content:flex-end}
   function apply(){
     var h=load(), n=0;
     document.querySelectorAll('.grid>li[data-id]').forEach(function(li){var g=h.indexOf(li.dataset.id)>=0;li.classList.toggle('gone',g);if(g)n++});
-    document.querySelectorAll('section.grp').forEach(function(s){s.classList.toggle('empty',!s.querySelector('.grid>li:not(.gone)'))});
+    var ho=false;try{ho=localStorage.getItem('setupnote:hideOut')==='1'}catch(e){ho=window.__ho||false}
+    document.querySelectorAll('.grid>li[data-id]').forEach(function(li){li.classList.toggle('outhid',ho&&!!li.querySelector('.card.out'))});
+    var t=document.getElementById('outTog');if(t){t.setAttribute('aria-pressed',ho?'true':'false');t.textContent=t.textContent.replace(/숨기기|보이기/,ho?'보이기':'숨기기')}
+    document.querySelectorAll('section.grp').forEach(function(s){s.classList.toggle('empty',!s.querySelector('.grid>li:not(.gone):not(.outhid)'))});
     restore.classList.toggle('on',n>0);
     restore.innerHTML=n?'이 페이지에서 삭제한 아이템 '+n+'개<button type="button" id="restoreAll">모두 되돌리기</button>':'';
   }
@@ -152,6 +166,7 @@ dialog.cf .row{display:flex;gap:8px;justify-content:flex-end}
     if(b){e.preventDefault();var li=b.closest('li');pending=li.dataset.id;nameEl.textContent=li.dataset.name;
       if(dlg.showModal){dlg.returnValue='';dlg.showModal()}else if(confirm(li.dataset.name+' — 이 아이템을 삭제할까요?')){done()}
       return}
+    if(e.target.id==='outTog'){var on=e.target.getAttribute('aria-pressed')!=='true';window.__ho=on;try{localStorage.setItem('setupnote:hideOut',on?'1':'0')}catch(x){}apply();return}
     if(e.target.id==='restoreAll'){var ids=[].map.call(document.querySelectorAll('.grid>li.gone'),function(li){return li.dataset.id});show(ids);tip('되돌렸어요',null)}
   });
   function tip(msg,id){last=id;toastMsg.textContent=msg;undoBtn.style.display=id?'':'none';toast.classList.add('on');clearTimeout(timer);timer=setTimeout(function(){toast.classList.remove('on')},6000)}
