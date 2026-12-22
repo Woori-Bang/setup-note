@@ -25,6 +25,7 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4p
 .menu a[aria-current="page"]{color:var(--ink-fg);background:var(--ink)}
 .menu .lb{margin-left:auto;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--paper);color:var(--fg)}
 .menu .lb[aria-current="page"]{border-color:var(--ink);background:var(--ink);color:var(--ink-fg)}
+.menu .lb.mm{margin-left:0}
 .menu .lb svg{width:16px;height:16px}
 header.page{padding-block:26px 6px}
 header.page h1{font-weight:800;font-size:clamp(26px,4.5vw,36px);line-height:1.2;margin:0 0 6px}
@@ -132,6 +133,7 @@ dialog.cf .row{display:flex;gap:8px;justify-content:flex-end}
   <a href="winter.html" aria-current="page">겨울 캐주얼</a>
   <a href="ledger.html">옷 가계부</a>
   <a class="lb" href="inner.html" title="이너 룩북"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="9" rx="1"/><rect x="13.5" y="3" width="7.5" height="5.5" rx="1"/><rect x="13.5" y="11.5" width="7.5" height="9.5" rx="1"/><rect x="3" y="15" width="7.5" height="6" rx="1"/></svg>이너 룩북</a>
+  <a class="lb mm" href="https://woori-bang.github.io/mm-ledger/" title="밍밍 통합 지출 장부">밍밍 장부 ↗</a>
 </div></nav>
 <div class="wrap">
 <header class="page"><h1>겨울 캐주얼</h1><p>데님·니트·부츠에 툭 걸치는 겨울 아이템 · 사진을 누르면 상세페이지로 이동해요.</p></header>
